@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SideQuest</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-amber-50 flex items-center justify-center p-10 min-h-screen overflow-y-auto">
+    <div class="w-full max-w-2xl space-y-6">
+        <h1 class="text-5xl font-bold mb-1 text-center text-yellow-900 drop-shadow-md">
+            [SideQuest]
+        </h1>
+        <p class="text-center text-yellow-700 italic">- A traveler's to-do list -</p>
+
+
+
+        <main>
+            <form>
+                <input type="text" id="todo-input" placeholder="Add new quest..." class="border border-amber-600 rounded p-2 w-full placeholder-yellow-600 mb-1 text-amber-900 hover:bg-orange-100 transition-colors duration-200">
+
+                <div class="flex flex-wrap items-stretch gap-2 mt-1 mb-1 w-full">
+                    <div class="flex items-center gap-2 flex-[2] min-w-[200px]">
+                      <label for="todo-date" class="whitespace-nowrap text-amber-900">Due:</label>
+                      <input type="date" id="todo-date" class="border border-amber-600 rounded p-2 flex-1 text-amber-900 hover:bg-orange-100 transition-colors duration-200">
+                    </div>
+                  
+                    <button type="button" id="add-btn" onclick="addTodo()" 
+                            class="bg-amber-600 hover:bg-amber-700 rounded flex items-center justify-center p-2 flex-[1] flex-shrink-0 transition-colors duration-200">
+                      <img src="images/add.svg" class="h-7 w-7 flex-shrink-0" alt="Add">
+                    </button>
+                </div>
+                  
+                <p id="error-message" class="text-red-500 text-sm hidden flex justify-end"></p>               
+            </form>
+    
+
+
+
+            <section class="mt-6">
+                <header>
+                    <h2 class="text-3xl font-bold mb-4 text-center text-yellow-700">ー Ongoing Quests ー</h2>
+                </header>
+    
+                <div class="flex flex-wrap gap-2 items-center mb-4">
+                    <!-- Sort dropdown -->
+                    <div class="flex items-center gap-2">
+                      <img src="images/sort.svg" alt="Sort" class="h-5 w-5">
+                      <select id="sort" onchange="filterTodo()" class="border rounded p-1 border-amber-600 text-amber-900 bg-amber-50 hover:bg-orange-100 transition-colors duration-200">
+                        <option value="default" selected>Default</option>
+                        <option value="alpha-asc">Alphabetical (A→Z)</option>
+                        <option value="alpha-desc">Alphabetical (Z→A)</option>
+                        <option value="date-asc">Due date (earliest)</option>
+                        <option value="date-desc">Due date (latest)</option>
+                      </select>
+                    </div>
+                  
+                    <!-- Filter dropdown -->
+                    <div class="flex items-center gap-2">
+                      <img src="images/filter.svg" alt="Filter" class="h-5 w-5">
+                      <select id="filter" onchange="filterTodo()" class="border rounded p-1 border-amber-600 text-amber-900 bg-amber-50 hover:bg-orange-100 transition-colors duration-200">
+                        <option value="all">All</option>
+                        <option value="ongoing">Ongoing</option>
+                        <option value="completed">Completed</option>
+                      </select>
+                    </div>
+                  
+                    <!-- Push clear all to right -->
+                    <div class="ml-auto">
+                      <button id="clearTodo" class="bg-orange-600 hover:bg-orange-700 text-white px-2 py-1 rounded transition-colors duration-200">
+                        Clear all
+                      </button>
+                    </div>
+                  </div>
+                  
+                
+                  
+                
+                
+                  <div class="overflow-hidden rounded-lg border border-amber-600">
+                    <table class="table-auto w-full text-left table-fixed border-collapse">
+                      <thead class="bg-amber-100 text-amber-900 border-orange-300 border">
+                        <tr class="divide-x divide-orange-200">
+                          <th class="px-4 py-2 w-1/3 break-words !text-center">QUEST</th>
+                          <th class=" px-4 py-2 w-1/4 break-words !text-center">DUE</th>
+                          <th class="px-4 py-2 w-1/4 break-words !text-center">STATUS</th>
+                          <th class="px-4 py-2 w-1/4 break-words !text-center">ACTIONS</th>
+                        </tr>
+                      </thead>
+                      <tbody id="todo-list" class="divide-y divide-orange-300">
+                        <tr>
+                          <td colspan="4" class="text-center py-4 italic border-amber-600 text-yellow-600 !text-center">
+                            Where did all the quests go?
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+            </section>
+        </main>
+        
+
+
+
+        <footer>
+            <p class="text-center p-4 text-amber-900">&copy; 2025 Piiitaro</p>
+        </footer>
+    </div>
+
+
+
+
+    <div id="confirmPopup" class="hidden fixed inset-0 flex items-center justify-center bg-black/50 opacity-0 transition-opacity duration-300">
+        <div class="bg-amber-50 p-6 rounded-xl shadow-lg border border-amber-400 text-center transform scale-95 transition-transform duration-300">
+
+            <p id="confirmMessage" class="mb-4 text-amber-900 font-bold">Are you sure, traveler?</p>
+
+            <button id="confirmYes" class="bg-lime-600 hover:bg-lime-700 text-white px-4 py-2 rounded m-2">Yes</button>
+
+            <button id="confirmNo" class="bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded m-2">No</button>
+        </div>
+    </div>
+     
+
+
+    <script src="js/script.js"></script>
+</body>
+</html>
